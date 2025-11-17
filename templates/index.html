@@ -1,0 +1,40 @@
+<html>
+    <style>
+        body{
+            font-family: arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1{
+            font-size: 24px;
+        }
+        a{
+            color: #333;
+        }
+        .navbar{
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .news-card{
+            border:1px solid #ddd;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px #ddd;
+
+        }
+    </style>
+    <div class="navbar">
+        <h1>Latest Business News Headlines</h1>
+    </div>
+    {% for article in our_articles %}
+    <div class="news-card">
+        <a href="{{article.url}}"> {{article.title}}</a>
+        <p>{{article.description}}</p>
+    </div>
+    {% endfor %}
+</html>
